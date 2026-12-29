@@ -45,6 +45,18 @@ def generate_launch_description():
         }],
     )
 
+    # The IMU is fixed inside the lidar with its axes parallel to the lidar frame,
+    # its origin in the lidar frame comes from the Unitree L1 docs
+    imu_tf_node = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='lidar_imu_tf',
+        arguments=[
+            '--x', '-0.007698', '--y', '-0.014655', '--z', '0.00667',
+            '--frame-id', 'lidar_link', '--child-frame-id', 'lidar_imu_link',
+        ],
+    )
+
     rviz_node = Node(
         package='rviz2',
         executable='rviz2',
@@ -58,5 +70,6 @@ def generate_launch_description():
         declare_use_rviz,
         declare_port,
         lidar_node,
+        imu_tf_node,
         rviz_node,
     ])
